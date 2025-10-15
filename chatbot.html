@@ -1,0 +1,297 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Farming Advisor - AgriTech</title>
+    <link rel="stylesheet" href="chatbot-style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+   <nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h2>🌿 AgriTech</h2>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            
+            <li class="dropdown">
+                <a href="#" class="nav-link">Solutions ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="smart-farming.html">Smart Farming</a></li>
+                    <li><a href="water-management.html">Water Management</a></li>
+                    <li><a href="agroforestry.html">Agroforestry</a></li>
+                    <li><a href="pest-control.html">Pest Control</a></li>
+                </ul>
+            </li>
+            
+            <li><a href="services.html" class="nav-link">Services</a></li>
+            <li><a href="form.html" class="nav-link">Get Started</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+
+    <!-- Main Content -->
+    <div class="chatbot-wrapper">
+        <div class="chatbot-container">
+            
+            <!-- Farmer Info Summary -->
+            <div class="farmer-summary">
+                <h2 class="summary-title">📋 Your Farm Details</h2>
+                <div class="summary-content" id="farmerSummary">
+                    <p><strong>Name:</strong> <span id="farmerName">Loading...</span></p>
+                    <p><strong>Land Area:</strong> <span id="landArea">Loading...</span> acres</p>
+                    <p><strong>Soil Type:</strong> <span id="soilType">Loading...</span></p>
+                    <p><strong>Budget:</strong> ₹<span id="investment">Loading...</span></p>
+                </div>
+            </div>
+
+            <!-- AI Advice Section -->
+            <div class="advice-section">
+                <h2 class="section-title">🤖 AI Farming Recommendations</h2>
+                <div class="advice-box" id="adviceBox">
+                    <div class="loading-message">
+                        <div class="spinner"></div>
+                        <p>Our AI is analyzing your farm data and generating personalized recommendations...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-section">
+                <h2 class="section-title">💬 Ask Follow-up Questions</h2>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-message bot-message">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <p>Hello! I'm your AgriTech AI assistant. Feel free to ask me any questions about the recommendations above or any farming queries you have!</p>
+                                <span class="message-time">Just now</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="chat-input-container">
+                        <input 
+                            type="text" 
+                            id="userInput" 
+                            class="chat-input" 
+                            placeholder="Type your question here..."
+                            onkeypress="handleKeyPress(event)"
+                        >
+                        <button class="send-btn" onclick="sendMessage()">
+                            <span>Send</span> ➤
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <a href="form.html" class="action-btn secondary-btn">← Edit Farm Data</a>
+                <a href="index.html" class="action-btn primary-btn">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 AgriTech. Empowering Farmers with AI Technology.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // FIXED: Updated API endpoint
+        const API_ENDPOINT = 'http://localhost:3000/api/chat';
+        
+        const SYSTEM_PROMPT = `Act as a data analyst, precision tool, forecaster, and automated laborer, agriculture scientist. 
+        
+        Analyze the provided farm data and fetch relevant information based on the location provided (Climate & Weather Data, Historical rainfall patterns, Temperature ranges, Humidity levels, Wind patterns, Climate zone classification, Future climate projections, Crop Suitability Database, Compatible crop combinations for intercropping, Multi-cropping patterns, Crop growth duration, Crop water and nutrient requirements, Yield forecasts, Agroforestry Tree Database, Tree species suitable for different soil types, Tree growth rates, Root depth patterns, Tree spacing requirements, Nitrogen-fixing tree species, Tree pruning tolerance, Economic & Market Data, Current market prices, Input costs, Expected yields, Multi-year income projections, Cost-benefit analysis, Regional Agricultural Data, Successful agroforestry models, Local crop rotation practices, Regional pest and disease prevalence, Government schemes and subsidies, GIS data for land mapping, Remote sensing data, Spatial arrangement algorithms, Digital elevation models, Scientific Research & Best Practices, Natural farming techniques, Crop compatibility matrices, Multilayer cropping strategies, Water management techniques, Soil regeneration practices).
+        
+        Based on this data, provide recommendations for:
+        1. Select Agroforestry Trees (e.g., mahogany, tamarind, neem) for borders/block plantations
+        2. Design Multi-Cropping Combinations using parallel (multilayer, mixed, intercropping, relay, alley) and sequential (double, triple, quadruple) cropping
+        3. Create Land Planning & Layout with spatial arrangements to maximize rainfall use
+        4. Assess Economic Viability with input costs, yields, and multi-year income diversification
+        5. Generate Visual Representations showing where to plant each crop
+        
+        Format your response in clear sections with practical, actionable advice.`;
+
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            const farmerData = {
+                farmerName: urlParams.get('farmerName') || 'Not provided',
+                landArea: urlParams.get('landArea') || 'Not provided',
+                topography: urlParams.get('topography') || 'Not provided',
+                location: urlParams.get('location') || 'Not provided',
+                waterSource: urlParams.get('waterSource') || 'Not provided',
+                soilType: urlParams.get('soilType') || 'Not provided',
+                soilPH: urlParams.get('soilPH') || 'Not provided',
+                soilFertility: urlParams.get('soilFertility') || 'Not provided',
+                soilDepth: urlParams.get('soilDepth') || 'Not provided',
+                drainage: urlParams.get('drainage') || 'Not provided',
+                investment: urlParams.get('investment') || 'Not provided',
+                incomeGoals: urlParams.get('incomeGoals') || 'Not provided',
+                labor: urlParams.get('labor') || 'Not provided',
+                machinery: urlParams.get('machinery') || 'Not provided',
+                existingCrops: urlParams.get('existingCrops') || 'Not provided',
+                croppingHistory: urlParams.get('croppingHistory') || 'Not provided',
+                farmingMethod: urlParams.get('farmingMethod') || 'Not provided',
+                pestHistory: urlParams.get('pestHistory') || 'Not provided',
+                preferredTrees: urlParams.get('preferredTrees') || 'Not provided',
+                preferredCrops: urlParams.get('preferredCrops') || 'Not provided',
+                traditionalPractices: urlParams.get('traditionalPractices') || 'Not provided',
+                marketDemand: urlParams.get('marketDemand') || 'Not provided'
+            };
+            
+            document.getElementById('farmerName').textContent = farmerData.farmerName;
+            document.getElementById('landArea').textContent = farmerData.landArea;
+            document.getElementById('soilType').textContent = farmerData.soilType;
+            document.getElementById('investment').textContent = farmerData.investment;
+            
+            generateAIAdvice(farmerData);
+        });
+
+        async function generateAIAdvice(farmerData) {
+            const adviceBox = document.getElementById('adviceBox');
+            
+            const userPrompt = `
+Farm Details:
+- Farmer: ${farmerData.farmerName}
+- Land Area: ${farmerData.landArea} acres
+- Location: ${farmerData.location}
+- Topography: ${farmerData.topography}
+- Water Source: ${farmerData.waterSource}
+
+Soil Information:
+- Type: ${farmerData.soilType}
+- pH: ${farmerData.soilPH}
+- Fertility: ${farmerData.soilFertility}
+- Depth: ${farmerData.soilDepth}
+- Drainage: ${farmerData.drainage}
+
+Economic & Investment:
+- Budget: ₹${farmerData.investment}
+- Income Goals: ${farmerData.incomeGoals}
+- Labor: ${farmerData.labor}
+- Machinery: ${farmerData.machinery}
+
+Current Practices:
+- Existing Crops: ${farmerData.existingCrops}
+- Cropping History: ${farmerData.croppingHistory}
+- Farming Method: ${farmerData.farmingMethod}
+- Pest History: ${farmerData.pestHistory}
+
+Preferences:
+- Preferred Trees: ${farmerData.preferredTrees}
+- Preferred Crops: ${farmerData.preferredCrops}
+- Traditional Practices: ${farmerData.traditionalPractices}
+- Market Demand: ${farmerData.marketDemand}
+
+Please provide detailed agroforestry and multi-cropping recommendations.`;
+
+            try {
+                const response = await callOpenAIAPI(SYSTEM_PROMPT, userPrompt);
+                displayAdvice(response);
+            } catch (error) {
+                console.error('Error:', error);
+                adviceBox.innerHTML = `
+                    <div class="error-message">
+                        <h3>⚠️ Unable to Generate Recommendations</h3>
+                        <p><strong>Error:</strong> ${error.message}</p>
+                        <p>Server is running but check:</p>
+                        <ol style="text-align: left; margin: 1rem 2rem;">
+                            <li>OpenAI API key in .env file</li>
+                            <li>Payment method added to OpenAI account</li>
+                            <li>API credits available</li>
+                        </ol>
+                    </div>
+                `;
+            }
+        }
+
+        async function callOpenAIAPI(systemPrompt, userPrompt) {
+            const response = await fetch(API_ENDPOINT, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    systemPrompt: systemPrompt,
+                    userPrompt: userPrompt
+                })
+            });
+            
+            if (!response.ok) {
+                throw new Error(`API request failed: ${response.statusText}`);
+            }
+            
+            const data = await response.json();
+            return data.message;
+        }
+
+        function displayAdvice(advice) {
+            const adviceBox = document.getElementById('adviceBox');
+            adviceBox.innerHTML = `<div class="advice-content">${formatAdviceText(advice)}</div>`;
+        }
+
+        function formatAdviceText(text) {
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n\n/g, '</p><p>')
+                .replace(/\n/g, '<br>')
+                .replace(/^(.+)$/gm, '<p>$1</p>');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            if (message === '') return;
+            addMessage(message, 'user');
+            input.value = '';
+            getChatResponse(message);
+        }
+
+        async function getChatResponse(userMessage) {
+            try {
+                const response = await callOpenAIAPI(
+                    "You are an agricultural expert assistant. Answer farming questions clearly and concisely.",
+                    userMessage
+                );
+                addMessage(response, 'bot');
+            } catch (error) {
+                addMessage("Sorry, I'm having trouble connecting. Please check server.", 'bot');
+            }
+        }
+
+        function addMessage(text, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${sender}-message`;
+            const currentTime = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${sender === 'user' ? '👤' : '🤖'}</div>
+                <div class="message-content">
+                    <p>${text}</p>
+                    <span class="message-time">${currentTime}</span>
+                </div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+    </script>
+    
+
+</body>
+</html>

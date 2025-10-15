@@ -1,0 +1,122 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriTech - Smart Farming Solutions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h2>🌿 AgriTech</h2>
+            </div>
+            
+            <!-- Hamburger Menu Button -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                
+                <!-- Dropdown Menu for Solutions -->
+                <li class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">Solutions ▼</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="smart-farming.html">Smart Farming</a></li>
+                        <li><a href="water-management.html">Water Management</a></li>
+                        <li><a href="agroforestry.html">Agroforestry</a></li>
+                    </ul>
+                </li>
+                
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="form.html" class="nav-link">Get Started</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to AgriTech</h1>
+            <p>Your AI-Powered Partner for Sustainable Farming</p>
+            <p class="subtitle">Get personalized farming advice tailored to your land and crops</p>
+            <a href="form.html" class="cta-button">Get Advice Now</a>
+        </div>
+    </section>
+
+    
+    <!-- Features Section -->
+<section class="features">
+    <a href="smart-farming.html" class="feature-card-link">
+        <div class="feature-card">
+            <div class="icon">🌾</div>
+            <h3>Smart Planning</h3>
+            <p>AI-driven crop recommendations based on your soil and climate</p>
+            <span class="learn-more">Learn More →</span>
+        </div>
+    </a>
+    
+    <a href="water-management.html" class="feature-card-link">
+        <div class="feature-card">
+            <div class="icon">💧</div>
+            <h3>Water Management</h3>
+            <p>Optimize rainfall utilization with multi-cropping strategies</p>
+            <span class="learn-more">Learn More →</span>
+        </div>
+    </a>
+    
+    <a href="agroforestry.html" class="feature-card-link">
+        <div class="feature-card">
+            <div class="icon">🌳</div>
+            <h3>Agroforestry</h3>
+            <p>Sustainable income through strategic tree planting</p>
+            <span class="learn-more">Learn More →</span>
+        </div>
+    </a>
+</section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 AgriTech. Empowering Farmers with Technology.</p>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu -->
+    <script>
+        // Hamburger menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Mobile dropdown toggle
+        const dropdownToggle = document.querySelector('.dropdown-toggle');
+        const dropdown = document.querySelector('.dropdown');
+        
+        if (window.innerWidth <= 768) {
+            dropdownToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                dropdown.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+</html>

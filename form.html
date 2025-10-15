@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Data Input - AgriTech</title>
+    <link rel="stylesheet" href="form-style.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+   <nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h2>🌿 AgriTech</h2>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            
+            <li class="dropdown">
+                <a href="#" class="nav-link">Solutions ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="smart-farming.html">Smart Farming</a></li>
+                    <li><a href="water-management.html">Water Management</a></li>
+                    <li><a href="agroforestry.html">Agroforestry</a></li>
+                    <li><a href="pest-control.html">Pest Control</a></li>
+                </ul>
+            </li>
+            
+            <li><a href="services.html" class="nav-link">Services</a></li>
+            <li><a href="form.html" class="nav-link active">Get Started</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+
+    <!-- Form Section -->
+    <div class="form-wrapper">
+        <div class="form-container">
+            <h1 class="form-title">Farmer Information Form</h1>
+            <p class="form-subtitle">Please provide your farming details to get personalized advice</p>
+
+            <form id="farmerForm" action="chatbot.html" method="GET">
+
+                <!-- Personal Details Section -->
+                <div class="form-section">
+                    <h2 class="section-title">👤 Personal Details</h2>
+                    <div class="form-group">
+                        <label for="farmerName">Farmer Name *</label>
+                        <input type="text" id="farmerName" name="farmerName" required
+                            placeholder="Enter your full name">
+                    </div>
+                </div>
+
+                <!-- Land Details Section -->
+                <div class="form-section">
+                    <h2 class="section-title">🌍 Land Details</h2>
+
+                    <div class="form-group">
+                        <label for="landArea">Total Land Area (in acres) *</label>
+                        <input type="number" id="landArea" name="landArea" step="0.01" required placeholder="e.g., 5.5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="topography">Land Topography *</label>
+                        <select id="topography" name="topography" required>
+                            <option value="">Select topography</option>
+                            <option value="flat">Flat</option>
+                            <option value="sloping">Sloping</option>
+                            <option value="hilly">Hilly</option>
+                            <option value="elevation">Elevation Details</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Land Location (Google Map Link)</label>
+                        <input type="url" id="location" name="location" placeholder="Paste Google Maps link here">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="waterSource">Water Source Availability *</label>
+                        <select id="waterSource" name="waterSource" required>
+                            <option value="">Select water source</option>
+                            <option value="rainfed">Rainfed Only</option>
+                            <option value="borewell">Borewell Available</option>
+                            <option value="irrigation">Irrigation Access</option>
+                            <option value="mixed">Mixed Sources</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Soil Information Section -->
+                <div class="form-section">
+                    <h2 class="section-title">🌱 Soil Information</h2>
+
+                    <div class="form-group">
+                        <label for="soilType">Soil Type *</label>
+                        <select id="soilType" name="soilType" required>
+                            <option value="">Select soil type</option>
+                            <option value="clay">Clay</option>
+                            <option value="sandy">Sandy</option>
+                            <option value="loamy">Loamy</option>
+                            <option value="silt">Silt</option>
+                            <option value="mixed">Mixed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="soilPH">Soil pH Level</label>
+                        <input type="number" id="soilPH" name="soilPH" step="0.1" min="0" max="14"
+                            placeholder="e.g., 6.5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="soilFertility">Soil Fertility Status</label>
+                        <select id="soilFertility" name="soilFertility">
+                            <option value="">Select fertility status</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                            <option value="unknown">Unknown</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="soilDepth">Soil Depth and Texture</label>
+                        <textarea id="soilDepth" name="soilDepth" rows="3"
+                            placeholder="Describe soil depth and texture"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="drainage">Drainage Capacity *</label>
+                        <select id="drainage" name="drainage" required>
+                            <option value="">Select drainage capacity</option>
+                            <option value="excellent">Excellent</option>
+                            <option value="good">Good</option>
+                            <option value="moderate">Moderate</option>
+                            <option value="poor">Poor</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Economic & Investment Section -->
+                <div class="form-section">
+                    <h2 class="section-title">💰 Economic & Investment Capacity</h2>
+
+                    <div class="form-group">
+                        <label for="investment">Available Investment Budget (₹) *</label>
+                        <input type="number" id="investment" name="investment" required placeholder="e.g., 50000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="incomeGoals">Expected Income Diversification Goals</label>
+                        <textarea id="incomeGoals" name="incomeGoals" rows="3"
+                            placeholder="Describe your income goals"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="labor">Labor Availability *</label>
+                        <select id="labor" name="labor" required>
+                            <option value="">Select labor type</option>
+                            <option value="family">Family Labor</option>
+                            <option value="hired">Hired Labor</option>
+                            <option value="both">Both</option>
+                            <option value="none">None</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="machinery">Access to Machinery and Equipment</label>
+                        <textarea id="machinery" name="machinery" rows="3"
+                            placeholder="List available machinery"></textarea>
+                    </div>
+                </div>
+
+                <!-- Current Farming Practices Section -->
+                <div class="form-section">
+                    <h2 class="section-title">🚜 Current Farming Practices</h2>
+
+                    <div class="form-group">
+                        <label for="existingCrops">Existing Crops Grown</label>
+                        <input type="text" id="existingCrops" name="existingCrops"
+                            placeholder="e.g., Rice, Wheat, Cotton">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="croppingHistory">Previous Cropping History and Yields</label>
+                        <textarea id="croppingHistory" name="croppingHistory" rows="3"
+                            placeholder="Describe previous crops and yields"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="farmingMethod">Current Farming Method *</label>
+                        <select id="farmingMethod" name="farmingMethod" required>
+                            <option value="">Select farming method</option>
+                            <option value="conventional">Conventional</option>
+                            <option value="natural">Natural/Organic</option>
+                            <option value="mixed">Mixed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pestHistory">Pest and Disease History</label>
+                        <textarea id="pestHistory" name="pestHistory" rows="3"
+                            placeholder="Describe pest and disease issues"></textarea>
+                    </div>
+                </div>
+
+                <!-- Farmer Preferences Section -->
+                <div class="form-section">
+                    <h2 class="section-title">⭐ Farmer Preferences</h2>
+
+                    <div class="form-group">
+                        <label for="preferredTrees">Preferred Tree Species</label>
+                        <input type="text" id="preferredTrees" name="preferredTrees"
+                            placeholder="e.g., Mahogany, Tamarind, Neem">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferredCrops">Preferred Crop Varieties</label>
+                        <input type="text" id="preferredCrops" name="preferredCrops"
+                            placeholder="e.g., Local varieties, Hybrid seeds">
+                    </div>
+                </div>
+
+                <!-- Local Knowledge Section -->
+                <div class="form-section">
+                    <h2 class="section-title">📚 Local Knowledge</h2>
+
+                    <div class="form-group">
+                        <label for="traditionalPractices">Traditional Farming Practices in Your Region</label>
+                        <textarea id="traditionalPractices" name="traditionalPractices" rows="3"
+                            placeholder="Describe traditional practices"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="marketDemand">Local Market Demand</label>
+                        <textarea id="marketDemand" name="marketDemand" rows="3"
+                            placeholder="What crops/products are in demand?"></textarea>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Get AI Advice 🤖</button>
+                     
+                        <a href="index.html" class="back-btn">← Back to Home</a>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 AgriTech. Empowering Farmers with Technology.</p>
+    </footer>
+</body>
+
+</html>
